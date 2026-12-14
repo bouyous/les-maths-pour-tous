@@ -34,8 +34,8 @@ MANIFEST_FILE = VIDEOS_DIR / "manifest.json"
 W, H = 1280, 720
 FPS = 24
 VOICES = {
-    "remy": ("fr-FR-RemyMultilingualNeural", "-5%", "-2Hz"),
-    "vivienne": ("fr-FR-VivienneMultilingualNeural", "-6%", "-1Hz"),
+    "remy": ("fr-FR-RemyMultilingualNeural", "-14%", "-2Hz"),
+    "vivienne": ("fr-FR-VivienneMultilingualNeural", "-15%", "-1Hz"),
 }
 BELOW_NORMAL_PRIORITY = 0x00004000 if os.name == "nt" else 0
 
@@ -313,8 +313,13 @@ FONT_BADGE = load_font(22, bold=True)
 
 
 async def synth_edge_tts(text, out_mp3, voice_key="remy"):
+    import re
     voice_name, rate, pitch = VOICES.get(voice_key, VOICES["remy"])
-    communicate = edge_tts.Communicate(text, voice_name, rate=rate, pitch=pitch)
+    # Ajoute des respirations naturelles aux virgules, deux-points et points
+    calm_text = re.sub(r"\b(\d+)\s*[xX]\s+(plus|moins)\b", r"\1 fois \2", text)
+    calm_text = re.sub(r"\s*,\s*", ", ... ", calm_text)
+    calm_text = re.sub(r"\s*:\s*", ", ... ", calm_text)
+    communicate = edge_tts.Communicate(calm_text, voice_name, rate=rate, pitch=pitch)
     await communicate.save(str(out_mp3))
 
 
@@ -337,9 +342,10 @@ def get_audio_duration(path):
         capture_output=True, text=True, creationflags=BELOW_NORMAL_PRIORITY
     )
     try:
-        return max(3.2, float(res.stdout.strip()) + 0.45)
+        # Pause calme de 1,15s après chaque scène pour laisser le temps à l'enfant d'assimiler
+        return max(4.0, float(res.stdout.strip()) + 1.15)
     except Exception:
-        return 4.5
+        return 5.0
 
 
 def make_scene_audio(text, tmp_dir, idx, voice_key="remy"):

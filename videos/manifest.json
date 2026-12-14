@@ -2,26 +2,26 @@
   "videos": {
     "4e-equations-balance": {
       "file": "videos/4e-equations-balance.mp4",
-      "duration": 28.9,
-      "sizeKB": 597,
+      "duration": 34.4,
+      "sizeKB": 665,
       "voice": "remy"
     },
     "4e-pythagore": {
       "file": "videos/4e-pythagore.mp4",
-      "duration": 28.2,
-      "sizeKB": 535,
+      "duration": 34.0,
+      "sizeKB": 606,
       "voice": "vivienne"
     },
     "5e-relatifs-addition": {
       "file": "videos/5e-relatifs-addition.mp4",
-      "duration": 23.4,
-      "sizeKB": 471,
+      "duration": 28.1,
+      "sizeKB": 522,
       "voice": "remy"
     },
     "cm1-fractions-sens": {
       "file": "videos/cm1-fractions-sens.mp4",
-      "duration": 20.8,
-      "sizeKB": 402,
+      "duration": 25.9,
+      "sizeKB": 498,
       "voice": "vivienne"
     }
   }

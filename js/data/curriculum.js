@@ -118,7 +118,7 @@ export const LESSONS = [
       pictorial: 'Pour 6 + 7 (presque-double), fais 6 + 6 = 12, puis + 1 = 13.',
       abstract: 'Double de n = n + n. Moitié de 14 = 7 car 7 + 7 = 14.'
     },
-    neuroTip: 'Les presque-doubles (7+8 = 7+7+1) sont 2x plus rapides que le comptage.',
+    neuroTip: 'Les presque-doubles (7+8 = 7+7+1) sont 2 fois plus rapides que le comptage.',
     quiz: [
       { q: 'Calcule 7 + 8 grâce au double de 7 :', options: ['14', '15', '16'], answer: 1, hint: '7 + 7 = 14, plus 1 = 15.' },
       { q: 'Quelle est la moitié de 18 ?', options: ['8', '9', '10'], answer: 1, hint: '9 + 9 = 18.' }
