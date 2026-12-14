@@ -1,0 +1,24 @@
+{
+  "videos": {
+    "4e-equations-balance": {
+      "file": "videos/4e-equations-balance.mp4",
+      "duration": 27.1,
+      "sizeKB": 566
+    },
+    "4e-pythagore": {
+      "file": "videos/4e-pythagore.mp4",
+      "duration": 25.8,
+      "sizeKB": 502
+    },
+    "5e-relatifs-addition": {
+      "file": "videos/5e-relatifs-addition.mp4",
+      "duration": 21.9,
+      "sizeKB": 458
+    },
+    "cm1-fractions-sens": {
+      "file": "videos/cm1-fractions-sens.mp4",
+      "duration": 19.4,
+      "sizeKB": 383
+    }
+  }
+}

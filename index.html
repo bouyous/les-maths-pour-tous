@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Les maths pour tous — Comprendre les maths par la logique (CP → 3ème)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Plateforme interactive basée sur les neurosciences et les meilleures pédagogies mondiales (Singapour, Japon, Finlande) pour comprendre les maths du CP à la 3ème, conçue pour tous les profils dont les classes ULIS." />
+
+  <!-- Fonts: Lexend (conçue scientifiquement pour réduire la fatigue de lecture), Fredoka (titres chaleureux), JetBrains Mono (chiffres alignés) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Confetti overlay for dopamine micro-celebrations -->
+  <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation & Neuro-Accessibility Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <button class="brand" id="nav-home-brand" aria-label="Retour à l'accueil Les maths pour tous">
+        <span class="brand-icon" aria-hidden="true">🧠</span>
+        <span class="brand-text">
+          <strong>Les maths pour tous</strong>
+          <small>CP → 3ème • Neurosciences &amp; Logique</small>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <button class="nav-btn active" data-view="home">🏠 Accueil</button>
+        <button class="nav-btn" data-view="diagnostic">🎯 Mon Radar</button>
+        <button class="nav-btn" data-view="courses">🎬 Cours Animés</button>
+        <button class="nav-btn" data-view="labs">🧪 Labo Interactif</button>
+        <button class="nav-btn" data-view="parent">👨‍👩‍👦 Espace Parent</button>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="xp-pill" id="xp-pill" title="Tes points de logique et ta série">
+          <span class="streak-badge" id="streak-count">🔥 1</span>
+          <span class="xp-badge" id="xp-count">⚡ 0 XP</span>
+        </div>
+        <button class="a11y-toggle-btn" id="open-a11y-btn" aria-expanded="false" aria-controls="a11y-panel" title="Confort visuel, police DYS et voix">
+          ✨ Confort
+        </button>
+      </div>
+    </div>
+
+    <!-- Neuro-Accessibility Drawer (ULIS / DYS / Focus / TTS) -->
+    <div class="a11y-panel hidden" id="a11y-panel" role="region" aria-label="Options de confort cognitif">
+      <div class="a11y-panel-inner">
+        <div class="a11y-group">
+          <span class="a11y-label">Thème visuel :</span>
+          <button class="chip-btn active" data-theme-set="light">☀️ Clair</button>
+          <button class="chip-btn" data-theme-set="cream">📄 Crème (Anti-fatigue)</button>
+          <button class="chip-btn" data-theme-set="dark">🌙 Sombre</button>
+        </div>
+        <div class="a11y-group">
+          <span class="a11y-label">Lecture &amp; ULIS :</span>
+          <button class="chip-btn" id="toggle-dys-btn" aria-pressed="false">🔤 Espacement DYS</button>
+          <button class="chip-btn" id="toggle-voice-btn" aria-pressed="true">🔊 Voix active</button>
+          <button class="chip-btn" id="toggle-sfx-btn" aria-pressed="true">🎵 Sons doux</button>
+          <button class="chip-btn" id="toggle-focus-btn" aria-pressed="false">🎯 Mode Focus</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main SPA Content Container -->
+  <main id="app-main" class="app-main" role="main">
+    <!-- Dynamically rendered views -->
+  </main>
+
+  <!-- Modal for Quick Lesson Video Player & Interactive Exercise -->
+  <div id="lesson-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-lesson-title">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-header-left">
+          <span class="modal-level-pill" id="modal-level-pill">4ème</span>
+          <h2 id="modal-lesson-title">Titre de la leçon</h2>
+        </div>
+        <div class="modal-header-actions">
+          <button class="icon-btn" id="modal-read-aloud-btn" title="Lire l'explication à voix haute">🔊 Écouter</button>
+          <button class="icon-btn close-btn" id="close-modal-btn" aria-label="Fermer la leçon">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="modal-lesson-body">
+        <!-- Video player, CPA explanation, interactive widget, micro-quiz -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications for badges & XP -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><strong>Les maths pour tous</strong> — Conçu avec les neurosciences (Dehaene), la méthode de Singapour (CPA), la pédagogie japonaise et finlandaise.</p>
+      <p class="footer-sub">100 % gratuit, sans publicité, progression sauvegardée sur ton appareil. Prêt pour GitHub Pages.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
