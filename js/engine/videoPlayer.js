@@ -109,6 +109,9 @@ export class AnimatedLessonPlayer {
     this.toggleBtn.textContent = '⏸ Pause';
     this.lastTs = performance.now();
     audioEngine.playPop();
+    if (this.currentTime < 0.5) {
+      audioEngine.playLessonAudio(this.lesson.id);
+    }
     const tick = ts => {
       if (!this.isPlaying) return;
       const dt = ((ts - this.lastTs) / 1000) * this.speed;
@@ -161,7 +164,6 @@ export class AnimatedLessonPlayer {
       this.subtitleEl.textContent = scene.caption;
       if (this.isPlaying && index !== this.lastSceneIndex) {
         this.lastSceneIndex = index;
-        audioEngine.speak(scene.voice || scene.caption, this.speed);
       }
     }
 

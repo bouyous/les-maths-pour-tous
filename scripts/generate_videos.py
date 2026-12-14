@@ -33,7 +33,10 @@ MANIFEST_FILE = VIDEOS_DIR / "manifest.json"
 
 W, H = 1280, 720
 FPS = 24
-VOICE_NAME = "fr-FR-HenriNeural"
+VOICES = {
+    "remy": ("fr-FR-RemyMultilingualNeural", "-5%", "-2Hz"),
+    "vivienne": ("fr-FR-VivienneMultilingualNeural", "-6%", "-1Hz"),
+}
 BELOW_NORMAL_PRIORITY = 0x00004000 if os.name == "nt" else 0
 
 
@@ -309,8 +312,9 @@ FONT_SUB = load_font(28, bold=True)
 FONT_BADGE = load_font(22, bold=True)
 
 
-async def synth_edge_tts(text, out_mp3):
-    communicate = edge_tts.Communicate(text, VOICE_NAME, rate="+2%")
+async def synth_edge_tts(text, out_mp3, voice_key="remy"):
+    voice_name, rate, pitch = VOICES.get(voice_key, VOICES["remy"])
+    communicate = edge_tts.Communicate(text, voice_name, rate=rate, pitch=pitch)
     await communicate.save(str(out_mp3))
 
 
@@ -338,11 +342,11 @@ def get_audio_duration(path):
         return 4.5
 
 
-def make_scene_audio(text, tmp_dir, idx):
+def make_scene_audio(text, tmp_dir, idx, voice_key="remy"):
     out_mp3 = tmp_dir / f"scene_{idx}.mp3"
     if HAS_EDGE_TTS:
         try:
-            asyncio.run(synth_edge_tts(text, out_mp3))
+            asyncio.run(synth_edge_tts(text, out_mp3, voice_key))
             if out_mp3.exists() and out_mp3.stat().st_size > 500:
                 return out_mp3, get_audio_duration(out_mp3)
         except Exception as e:
@@ -569,9 +573,9 @@ def save_manifest(data):
     MANIFEST_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def generate_lesson_video(lesson):
+def generate_lesson_video(lesson, voice_key="remy"):
     out_mp4 = VIDEOS_DIR / f"{lesson['id']}.mp4"
-    print(f"\n🎬 Génération : {lesson['id']} ({lesson['title']})...", flush=True)
+    print(f"\n🎬 Génération : {lesson['id']} ({lesson['title']}) [voix: {voice_key}]...", flush=True)
 
     with tempfile.TemporaryDirectory() as td:
         tmp = Path(td)
@@ -579,7 +583,7 @@ def generate_lesson_video(lesson):
         durations = []
         for idx, sc in enumerate(lesson["scenes"]):
             wait_if_paused()
-            af, dur = make_scene_audio(sc["voice"], tmp, idx)
+            af, dur = make_scene_audio(sc["voice"], tmp, idx, voice_key)
             audio_files.append(af)
             durations.append(dur)
 
@@ -658,13 +662,15 @@ def main():
     print(f"🚀 Générateur local démarré (priorité CPU basse, {len(targets)} vidéo(s) ciblée(s)).", flush=True)
     print("💡 Astuce : double-cliquez sur PAUSE_VIDEOS.bat à tout moment pour libérer 100 % du PC !", flush=True)
 
-    for lesson in targets:
+    for i, lesson in enumerate(targets):
         wait_if_paused()
         out_mp4 = VIDEOS_DIR / f"{lesson['id']}.mp4"
         if not args.force and out_mp4.exists() and lesson["id"] in manifest["videos"]:
             print(f"⏭  Déjà prête : {lesson['id']} (ignorée)", flush=True)
             continue
-        info = generate_lesson_video(lesson)
+        voice_key = "remy" if i % 2 == 0 else "vivienne"
+        info = generate_lesson_video(lesson, voice_key)
+        info["voice"] = voice_key
         manifest["videos"][lesson["id"]] = info
         save_manifest(manifest)
 

@@ -56,10 +56,14 @@ function applyPrefs() {
   document.body.classList.toggle('dys-mode', state.prefs.dys);
   document.body.classList.toggle('focus-mode', state.prefs.focus);
   audioEngine.voiceEnabled = state.prefs.voice;
+  audioEngine.setVoiceProfile(state.prefs.voiceProfile || 'remy');
   audioEngine.sfxEnabled = state.prefs.sfx;
 
   document.querySelectorAll('[data-theme-set]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.themeSet === state.prefs.theme);
+  });
+  document.querySelectorAll('[data-voice-set]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.voiceSet === (state.prefs.voiceProfile || 'remy'));
   });
   setPressed('toggle-dys-btn', state.prefs.dys);
   setPressed('toggle-voice-btn', state.prefs.voice, state.prefs.voice ? '🔊 Voix active' : '🔇 Voix coupée');
@@ -116,6 +120,15 @@ function bindGlobalEvents() {
       state.prefs.theme = btn.dataset.themeSet;
       saveState(state);
       applyPrefs();
+    });
+  });
+
+  document.querySelectorAll('[data-voice-set]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.prefs.voiceProfile = btn.dataset.voiceSet;
+      saveState(state);
+      applyPrefs();
+      showToast(`🎙️ Voix sélectionnée : ${btn.textContent.trim()}`);
     });
   });
 
@@ -549,9 +562,9 @@ async function openLessonModal(lessonId) {
     mountCanvas();
   }
 
-  // Read aloud full explanation button
+  // Read aloud full explanation button using natural neural MP3 (Remy or Vivienne)
   document.getElementById('modal-read-aloud-btn').onclick = () => {
-    audioEngine.speak(`${lesson.title}. ${activeContent.cpa.concrete} ${activeContent.cpa.pictorial} ${activeContent.neuroTip}`);
+    audioEngine.playLessonAudio(lesson.id, `${lesson.title}. ${activeContent.cpa.concrete}`);
   };
 
   // Lab jump

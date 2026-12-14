@@ -51,6 +51,7 @@ function normalizeState(s) {
     diagnostic: s.diagnostic || null,
     prefs: {
       theme: s.prefs?.theme || 'light',
+      voiceProfile: s.prefs?.voiceProfile || 'remy',
       dys: Boolean(s.prefs?.dys),
       voice: s.prefs?.voice !== false,
       sfx: s.prefs?.sfx !== false,
