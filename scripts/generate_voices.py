@@ -114,10 +114,12 @@ def extract_lessons_text():
     return lessons
 
 
-async def synth_lesson_with_pauses(sem, voice_key, voice_name, rate, pitch, lesson_id, text):
+async def synth_lesson_with_pauses(sem, voice_key, voice_name, rate, pitch, lesson_id, text, force=False):
     out_dir = AUDIO_DIR / voice_key
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{lesson_id}.mp3"
+    if not force and out_path.exists() and out_path.stat().st_size > 1500:
+        return lesson_id
     sentences = split_sentences(text)
     if not sentences:
         sentences = [text]

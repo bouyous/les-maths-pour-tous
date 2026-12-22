@@ -145,6 +145,26 @@ export const LESSONS = [
     ]
   }),
 
+  makeLesson({
+    id: 'cp-monnaie-heure-mesures',
+    grade: 'CP',
+    emoji: '🪙',
+    title: 'Monnaie (euros), lire l’heure & comparer des longueurs',
+    hook: 'Payer en pièces et billets, lire l’heure pile et la demi-heure, mesurer en cm.',
+    method: '🇸🇬 Vie quotidienne concrète',
+    brique: 'Proportionnalité & Pourcentages',
+    cpa: {
+      concrete: 'Pour payer 13 €, tu prends 1 billet de 10 €, 1 pièce de 2 € et 1 pièce de 1 €.',
+      pictorial: 'Sur une horloge : la petite aiguille montre les HEURES, la grande montre les MINUTES (en haut = heure pile, en bas = et demie).',
+      abstract: 'Pour mesurer avec une règle, on place toujours le 0 (pas le bord de la règle !) au début du segment.'
+    },
+    neuroTip: 'Petite aiguille = mot court (Heure). Grande aiguille = mot long (Minute) !',
+    quiz: [
+      { q: 'La petite aiguille est sur le 4 et la grande est tout en haut sur le 12. Quelle heure est-il ?', options: ['4 heures', '12 heures 20', '4 heures et demie'], answer: 0, hint: 'Grande aiguille sur le 12 = heure pile → 4 heures !' },
+      { q: 'Combien font 1 billet de 10 € + 2 pièces de 2 € + 1 pièce de 1 € ?', options: ['13 €', '15 €', '14 €'], answer: 1, hint: '10 + 4 + 1 = 15 €.' }
+    ]
+  }),
+
   // ===========================================================================
   // CE1 (Cycle 2)
   // ===========================================================================
@@ -236,6 +256,26 @@ export const LESSONS = [
     ]
   }),
 
+  makeLesson({
+    id: 'ce1-geometrie-angle-droit',
+    grade: 'CE1',
+    emoji: '📐',
+    title: 'Alignement, milieu, angle droit (équerre) & mesures',
+    hook: 'Repérer un angle droit avec l’équerre, trouver le milieu et convertir m/cm, kg/g.',
+    method: '🇯🇵 Manipulation d’instruments',
+    brique: 'Géométrie visuelle',
+    cpa: {
+      concrete: 'Trois points sont alignés s’ils touchent tous le bord droit de la règle en même temps.',
+      pictorial: 'Le milieu d’un segment de 8 cm est pile à 4 cm (la moitié). Un angle droit correspond au coin carré de l’équerre.',
+      abstract: '1 m = 100 cm  •  1 kg = 1 000 g  •  1 heure = 60 minutes.'
+    },
+    neuroTip: 'Repère toujours l’angle droit de ton équerre avec une petite gommette de couleur !',
+    quiz: [
+      { q: 'Un segment mesure 10 cm. Où se trouve exactement son milieu ?', options: ['À 4 cm', 'À 5 cm', 'À 6 cm'], answer: 1, hint: 'La moitié de 10 cm, c’est 5 cm.' },
+      { q: 'Combien de centimètres y a-t-il dans 2 mètres ?', options: ['20 cm', '200 cm', '2 000 cm'], answer: 1, hint: '1 m = 100 cm, donc 2 m = 200 cm.' }
+    ]
+  }),
+
   // ===========================================================================
   // CE2 (Cycle 2)
   // ===========================================================================
@@ -318,6 +358,26 @@ export const LESSONS = [
     quiz: [
       { q: 'Combien de temps dure un film de 14h40 à 16h15 ?', options: ['1h35', '1h55', '2h25'], answer: 0, hint: '14h40→15h00 (20 min) + 1h15 = 1h35.' },
       { q: '3 km et 450 m, combien cela fait-il de mètres ?', options: ['345 m', '3 450 m', '34 500 m'], answer: 1, hint: '3 km = 3 000 m → 3 000 + 450 = 3 450 m.' }
+    ]
+  }),
+
+  makeLesson({
+    id: 'ce2-grands-nombres-fractions',
+    grade: 'CE2',
+    emoji: '🧊',
+    title: 'Nombres jusqu’à 10 000, premières fractions & solides (cube, pavé)',
+    hook: 'Lire/comparer les milliers, découvrir 1/2 et 1/4, et compter faces/arêtes/sommets.',
+    method: '🇸🇬 Visuel 3D & base 10',
+    brique: 'Calcul mental & bases',
+    cpa: {
+      concrete: 'Dans 4 582, le 4 vaut 4 milliers (4 000). On laisse toujours un espace entre les milliers et les centaines pour lire facilement.',
+      pictorial: 'Un cube possède 6 faces carrées, 8 sommets (coins) et 12 arêtes (bords).',
+      abstract: 'Premières fractions : 1/2 = une moitié, 1/4 = un quart (la moitié de la moitié).'
+    },
+    neuroTip: 'Pour lire un grand nombre sans bégayer, coupe-le par tranches de 3 chiffres en partant de la droite !',
+    quiz: [
+      { q: 'Combien de faces possède un cube (comme un dé) ?', options: ['4 faces', '6 faces', '8 faces'], answer: 1, hint: 'Un dé est numéroté de 1 à 6 : il a 6 faces !' },
+      { q: 'Dans le nombre 7 340, quel est le chiffre des milliers ?', options: ['7', '3', '4'], answer: 0, hint: '7 340 = 7 milliers + 340.' }
     ]
   }),
 
@@ -404,6 +464,26 @@ export const LESSONS = [
     ]
   }),
 
+  makeLesson({
+    id: 'cm1-grands-nombres-division',
+    grade: 'CM1',
+    emoji: '🏛️',
+    title: 'Grands nombres (millions, milliards), division posée & symétrie axiale',
+    hook: 'Lire les millions sans se tromper et poser une division par un chiffre.',
+    method: '🇸🇬 Classes de 3 chiffres',
+    brique: 'Multiplication & Division',
+    cpa: {
+      concrete: 'Chaque classe contient 3 chiffres : Unités | Milliers | Millions | Milliards. Exemple : 2 450 000 = deux millions quatre cent cinquante mille.',
+      pictorial: 'Division posée de 156 ÷ 4 : dans 15 combien de fois 4 ? 3 fois (12), reste 3 ; j’abaisse 6 → dans 36 combien de fois 4 ? 9 fois → 39.',
+      abstract: 'Symétrie axiale : si on plie la feuille le long de l’axe, les deux figures se superposent exactement.'
+    },
+    neuroTip: 'Astuce division posée : estime toujours le nombre de chiffres du quotient avant de commencer !',
+    quiz: [
+      { q: 'Comment s’écrit en chiffres « trois millions cinquante mille » ?', options: ['3 500 000', '3 050 000', '305 000'], answer: 1, hint: 'Classe millions : 3 | Classe milliers : 050 | Classe unités : 000 → 3 050 000.' },
+      { q: 'Calcule : 128 ÷ 4 = ?', options: ['32', '28', '34'], answer: 0, hint: '12 ÷ 4 = 3 (dizaines) et 8 ÷ 4 = 2 (unités) → 32.' }
+    ]
+  }),
+
   // ===========================================================================
   // CM2 (Cycle 3)
   // ===========================================================================
@@ -466,6 +546,26 @@ export const LESSONS = [
     quiz: [
       { q: 'Combien fait 15 ÷ 4 en nombre décimal ?', options: ['3,25', '3,5', '3,75'], answer: 2, hint: '4 × 3 = 12, reste 3 → 3/4 = 0,75 → 3,75.' },
       { q: 'Combien fait 2,5 × 0,4 ?', options: ['1', '10', '0,1'], answer: 0, hint: '25 × 4 = 100, avec 2 chiffres après la virgule → 1,00 = 1.' }
+    ]
+  }),
+
+  makeLesson({
+    id: 'cm2-aires-disque-echelles',
+    grade: 'CM2',
+    emoji: '🗺️',
+    title: 'Échelles sur un plan, agrandissement / réduction & repérage',
+    hook: 'Lire une carte routière (1 cm = 2 km) et agrandir une figure sans la déformer.',
+    method: '🇯🇵 Proportionnalité géométrique',
+    brique: 'Proportionnalité & Pourcentages',
+    cpa: {
+      concrete: 'Sur un plan où 1 cm représente 50 m en vrai, un chemin de 4 cm sur le papier mesure 4 × 50 = 200 m en réalité !',
+      pictorial: 'Pour agrandir une figure sans la déformer, on multiplie TOUTES les longueurs par le même nombre (ex: ×2), mais les angles NE changent PAS.',
+      abstract: 'Repérage sur quadrillage : on lit toujours la colonne (horizontal) d’abord, puis la ligne (vertical).'
+    },
+    neuroTip: 'Un angle droit reste toujours un angle droit (90°) même si tu agrandis la figure 10 fois !',
+    quiz: [
+      { q: 'Sur une carte, 1 cm représente 5 km. Quelle distance réelle représente un segment de 6 cm ?', options: ['11 km', '30 km', '25 km'], answer: 1, hint: '6 × 5 = 30 km.' },
+      { q: 'Si j’agrandis un triangle rectangle par 2, son angle droit devient :', options: ['180°', '90° (il ne change pas)', '45°'], answer: 1, hint: 'Un agrandissement conserve tous les angles !' }
     ]
   }),
 
@@ -551,6 +651,85 @@ export const LESSONS = [
     neuroTip: 'Un cube de 10 cm de côté (1 dm³) contient exactement une brique de lait de 1 Litre !',
     quiz: [
       { q: 'Quel est le volume d’un pavé de 5 cm × 4 cm × 3 cm ?', options: ['12 cm³', '60 cm³', '47 cm³'], answer: 1, hint: '5 × 4 × 3 = 60 cm³.' }
+    ]
+  }),
+
+  makeLesson({
+    id: '6e-pourcentages',
+    grade: '6ème',
+    emoji: '💯',
+    title: 'Comprendre et calculer un pourcentage (6ème)',
+    hook: 'Pourquoi « 25 % » veut juste dire « 25 sur 100 » (et calculer 10 %, 25 %, 50 %, 75 % facilement).',
+    durationSec: 20,
+    method: '🇸🇬 Singapour • Grille de 100 cases',
+    brique: 'Proportionnalité & Pourcentages',
+    cpa: {
+      concrete: 'Dire qu’il y a 30 % de réduction, c’est dire qu’on enlève 30 € pour chaque tranche de 100 €. Un pourcentage est une fraction sur 100 : 30 % = 30/100.',
+      pictorial: 'Pourcentages repères à connaître par cœur : 50 % = la moitié (÷2), 25 % = le quart (÷4), 10 % = le dixième (÷10), 75 % = les trois quarts !',
+      abstract: 'Calculer t % d’une quantité Q : (t / 100) × Q. Exemple : 20 % de 60 € → 10 % = 6 €, donc 20 % = 12 € !'
+    },
+    neuroTip: 'Raccourci magique de 6ème : trouve toujours 10 % (tu divises par 10), puis multiplie pour trouver 20 %, 30 %, 40 % !',
+    videoScript: [
+      { duration: 5, caption: 'Un pourcentage (%), c’est simplement une fraction sur 100 !', voice: 'Un pourcentage, c’est tout simplement une fraction sur cent. Par exemple, trente pour cent égale trente sur cent.', visual: 'percent_anim', params: { step: 0 } },
+      { duration: 5, caption: 'Astuce magique : 10 % = diviser par 10 ! (10 % de 80 € = 8 €)', voice: 'Retiens cette astuce magique : pour calculer dix pour cent, tu divises juste par dix. Dix pour cent de quatre-vingts euros, c’est huit euros.', visual: 'percent_anim', params: { step: 1 } },
+      { duration: 5, caption: 'Donc 20 % = 2 × 8 € = 16 € ! Et 50 % = la moitié, 25 % = le quart.', voice: 'Donc vingt pour cent, c’est deux fois huit égale seize euros. Et cinquante pour cent, c’est la moitié.', visual: 'percent_anim', params: { step: 2 } },
+      { duration: 5, caption: 'Prix après −20 % : 80 € − 16 € = 64 € !', voice: 'Pour une réduction de vingt pour cent sur quatre-vingts euros, on enlève seize euros : il reste soixante-quatre euros !', visual: 'percent_anim', params: { step: 3 } }
+    ],
+    quiz: [
+      { q: 'Combien valent 25 % de 80 € ?', options: ['20 €', '25 €', '40 €'], answer: 0, hint: '25 %, c’est un quart (÷ 4) : 80 ÷ 4 = 20 € !' },
+      { q: 'Dans une classe de 20 élèves, 30 % font du foot. Combien d’élèves cela fait-il ?', options: ['3 élèves', '6 élèves', '10 élèves'], answer: 1, hint: '10 % de 20 = 2 élèves, donc 30 % = 3 × 2 = 6 élèves !' }
+    ],
+    ulis: {
+      hook: 'Version ULIS : les 3 pourcentages faciles → 50 % (moitié), 25 % (quart), 10 % (÷10).',
+      cpa: {
+        concrete: '50 % = la moitié (÷ 2). Exemple : 50 % de 40 € = 20 €.',
+        pictorial: '10 % = on enlève un zéro (÷ 10). Exemple : 10 % de 50 € = 5 €.',
+        abstract: '25 % = la moitié de la moitié (÷ 4). Exemple : 25 % de 40 € = 10 €.'
+      },
+      neuroTip: 'Pour 100 %, tu prends TOUT ! Pour 50 %, tu coupes en 2 !',
+      quiz: [
+        { q: 'Combien valent 50 % de 60 € ?', options: ['30 €', '15 €', '50 €'], answer: 0, hint: '50 %, c’est la moitié : 60 ÷ 2 = 30 €.' },
+        { q: 'Combien valent 10 % de 70 € ?', options: ['7 €', '10 €', '35 €'], answer: 0, hint: '10 %, on divise par 10 : 70 ÷ 10 = 7 €.' }
+      ]
+    }
+  }),
+
+  makeLesson({
+    id: '6e-division-divisibilite',
+    grade: '6ème',
+    emoji: '🔍',
+    title: 'Critères de divisibilité (2, 3, 5, 9, 10) & médiatrice d’un segment',
+    hook: 'Savoir en 2 secondes si un nombre se divise par 2, 3, 5, 9 ou 10 sans poser la division !',
+    method: '🧠 Raccourcis de détection',
+    brique: 'Multiplication & Division',
+    cpa: {
+      concrete: 'Par 2 : finit par 0, 2, 4, 6, 8. Par 5 : finit par 0 ou 5. Par 10 : finit par 0.',
+      pictorial: 'Par 3 ou par 9 : additionne tous les chiffres ! Exemple : 234 → 2+3+4 = 9 (dans la table de 3 ET de 9 !).',
+      abstract: 'Médiatrice d’un segment [AB] : la droite perpendiculaire qui passe pile par son milieu (tous ses points sont à égale distance de A et de B).'
+    },
+    neuroTip: 'Astuce médiatrice : « Médi- » comme Milieu, et angle droit (90°) !',
+    quiz: [
+      { q: 'Le nombre 435 est-il divisible par 3 et par 5 ?', options: ['Oui, par les deux !', 'Seulement par 5', 'Seulement par 3'], answer: 0, hint: 'Finit par 5 (→ divisible par 5) et 4+3+5 = 12 (table de 3 → divisible par 3) !' },
+      { q: 'Par où passe toujours la médiatrice d’un segment [AB] ?', options: ['Par le milieu de [AB] à angle droit', 'Par le point A', 'Parallèlement à [AB]'], answer: 0, hint: 'Elle coupe [AB] en son milieu et perpendiculairement.' }
+    ]
+  }),
+
+  makeLesson({
+    id: '6e-proportionnalite-scratch',
+    grade: '6ème',
+    emoji: '🤖',
+    title: 'Tableaux de données, graphiques & initiation Scratch (Algorithmique)',
+    hook: 'Lire un diagramme en bâtons et guider un lutin avec des blocs Répéter.',
+    method: '🇫🇮 Pensée logique visuelle',
+    brique: 'Proportionnalité & Pourcentages',
+    cpa: {
+      concrete: 'Pour lire un graphique : repère d’abord ce que représente l’axe horizontal et l’axe vertical avant de lire les chiffres.',
+      pictorial: 'En algorithmique (Scratch), une boucle « Répéter 4 fois : avancer de 50, tourner de 90° » dessine un CARRÉ !',
+      abstract: 'Un algorithme est une suite précise d’instructions exécutées dans l’ordre, étape par étape.'
+    },
+    neuroTip: 'Pour dessiner un polygone régulier sur Scratch, l’angle de rotation vaut toujours 360° ÷ nombre de côtés !',
+    quiz: [
+      { q: 'Dans Scratch, si le lutin fait « Répéter 4 fois : avancer de 60, tourner de 90° », quelle figure trace-t-il ?', options: ['Un triangle', 'Un carré', 'Un cercle'], answer: 1, hint: '4 côtés égaux de 60 et 4 angles droits de 90° = un carré !' }
     ]
   }),
 
@@ -657,6 +836,67 @@ export const LESSONS = [
     quiz: [
       { q: 'Dans un triangle, deux angles mesurent 55° et 75°. Combien mesure le 3ème ?', options: ['50°', '60°', '40°'], answer: 0, hint: '55 + 75 = 130. 180 − 130 = 50°.' },
       { q: 'Peut-on construire un triangle de côtés 3 cm, 4 cm et 9 cm ?', options: ['Oui', 'Non (3 + 4 < 9)'], answer: 1, hint: '3 + 4 = 7 < 9 : les deux petits côtés sont trop courts pour se toucher !' }
+    ]
+  }),
+
+  makeLesson({
+    id: '5e-fractions-operations',
+    grade: '5ème',
+    emoji: '🍰',
+    title: 'Fractions en 5ème : comparer, simplifier & additionner (multiples)',
+    hook: 'Mettre au même dénominateur quand l’un est multiple de l’autre (ex: 1/3 + 5/6).',
+    method: '🇸🇬 Singapour • Dénominateur multiple',
+    brique: 'Fractions & Décimaux',
+    labLink: 'fractions',
+    cpa: {
+      concrete: 'Pour additionner 1/3 + 5/6, on remarque que 6 est dans la table de 3 (3 × 2 = 6). On transforme 1/3 en 2/6.',
+      pictorial: 'Maintenant les parts sont identiques : 2/6 + 5/6 = 7/6 !',
+      abstract: 'Pour comparer 3/4 et 5/8 : 3/4 = 6/8 > 5/8. On compare toujours avec le même dénominateur !'
+    },
+    neuroTip: 'Avant de multiplier au hasard, regarde si le grand dénominateur est dans la table du petit !',
+    quiz: [
+      { q: 'Calcule : 1/3 + 5/6 = ?', options: ['6/9', '7/6', '6/6'], answer: 1, hint: '1/3 = 2/6, donc 2/6 + 5/6 = 7/6.' },
+      { q: 'Quelle fraction est la plus grande : 3/4 ou 7/8 ?', options: ['3/4', '7/8', 'Elles sont égales'], answer: 1, hint: '3/4 = 6/8, et 6/8 < 7/8 → 7/8 est plus grande.' }
+    ]
+  }),
+
+  makeLesson({
+    id: '5e-prismes-cylindres-aires',
+    grade: '5ème',
+    emoji: '🥫',
+    title: 'Aire du disque (π × R²), Prismes droits, Cylindres & Ratios',
+    hook: 'Calculer le volume d’une canette (cylindre) et partager selon un ratio 2:3.',
+    method: '🇸🇬 Empilement Base × Hauteur',
+    brique: 'Géométrie visuelle',
+    cpa: {
+      concrete: 'L’aire d’un disque vaut π × R × R (π × R²). Pour le volume d’un prisme droit ou d’un cylindre, c’est toujours : Aire de la base × Hauteur !',
+      pictorial: 'Un ratio 2:3 pour partager 25 € : il y a 2 + 3 = 5 parts égales (1 part = 5 €) → le premier reçoit 10 €, le second 15 €.',
+      abstract: 'V(prisme ou cylindre) = Aire(base) × h  •  Aire(disque) = π × R².'
+    },
+    neuroTip: 'Ne confonds pas périmètre du cercle (2 × π × R) et aire du disque (π × R²) : l’aire a toujours un « au carré » (R²) !',
+    quiz: [
+      { q: 'On partage 30 billes entre Léo et Maya selon le ratio 2:3. Combien de billes reçoit Maya ?', options: ['12 billes', '18 billes', '15 billes'], answer: 1, hint: '2 + 3 = 5 parts → 30 ÷ 5 = 6 billes par part. Maya a 3 parts : 3 × 6 = 18 billes.' },
+      { q: 'Quelle est la formule du volume d’un cylindre de base B et de hauteur h ?', options: ['B + h', 'B × h', '(B × h) ÷ 3'], answer: 1, hint: 'Prisme droit et cylindre = Aire de la base × Hauteur !' }
+    ]
+  }),
+
+  makeLesson({
+    id: '5e-stats-probas-algo',
+    grade: '5ème',
+    emoji: '📊',
+    title: 'Statistiques (fréquences, moyenne), Probabilités & Scratch (Si… alors)',
+    hook: 'Calculer une fréquence en %, une moyenne et programmer une condition.',
+    method: '🇫🇮 Données réelles & logique',
+    brique: 'Proportionnalité & Pourcentages',
+    cpa: {
+      concrete: 'Moyenne = (Somme de toutes les valeurs) ÷ (Nombre total de valeurs). Fréquence = Effectif ÷ Effectif total.',
+      pictorial: 'Une probabilité est toujours un nombre entre 0 (impossible) et 1 (certain). Exemple : 1/2 = 0,5 = 50 %.',
+      abstract: 'En Scratch, un bloc « Si <condition> alors… sinon… » permet au programme de prendre une décision tout seul.'
+    },
+    neuroTip: 'Une probabilité ne peut JAMAIS dépasser 1 (ni 100 %) et ne peut JAMAIS être négative !',
+    quiz: [
+      { q: 'Quelle est la moyenne des notes : 10, 14 et 18 ?', options: ['14', '15', '12'], answer: 0, hint: '(10 + 14 + 18) ÷ 3 = 42 ÷ 3 = 14.' },
+      { q: 'Une probabilité peut-elle être égale à 1,2 ?', options: ['Oui', 'Non, jamais (max = 1)'], answer: 1, hint: 'Une probabilité est toujours comprise entre 0 et 1.' }
     ]
   }),
 
@@ -934,6 +1174,45 @@ export const LESSONS = [
     ]
   }),
 
+  makeLesson({
+    id: '4e-translations-rotations-3d',
+    grade: '4ème',
+    emoji: '🔄',
+    title: 'Translations, Rotations, Triangles semblables & Repérage 3D',
+    hook: 'Glisser une figure (translation), la faire pivoter (rotation) et repérer un point (x ; y ; z).',
+    method: '🇯🇵 Mouvement géométrique',
+    brique: 'Géométrie visuelle',
+    cpa: {
+      concrete: 'Une translation fait GLISSER une figure en ligne droite sans la tourner (comme un téléphérique). Une rotation la fait TOURNER autour d’un centre d’un certain angle.',
+      pictorial: 'Deux triangles semblables ont exactement les mêmes angles : leurs côtés sont donc proportionnels !',
+      abstract: 'Dans un pavé 3D, un point a 3 coordonnées : (abscisse ; ordonnée ; altitude z).'
+    },
+    neuroTip: 'Translation = glisser (flèche). Rotation = tourner (centre + angle + sens horaire/anti-horaire).',
+    quiz: [
+      { q: 'Quelle transformation déplace une figure en la faisant simplement glisser sans la tourner ?', options: ['Une rotation', 'Une translation', 'Une symétrie'], answer: 1, hint: 'Glisser sans tourner = translation !' },
+      { q: 'Dans un pavé droit en 3D, combien de coordonnées faut-il pour repérer un point ?', options: ['2 coordonnées', '3 coordonnées (x, y, z)', '4 coordonnées'], answer: 1, hint: 'Largeur (x), profondeur (y) et hauteur/altitude (z) = 3 coordonnées.' }
+    ]
+  }),
+
+  makeLesson({
+    id: '4e-algo-variables-boucles',
+    grade: '4ème',
+    emoji: '💻',
+    title: 'Algorithmique 4ème (Scratch) : variables, programmes de calcul & boucles',
+    hook: 'Traduire un programme Scratch avec variable x en une expression littérale.',
+    method: '🧠 Pont Code ↔ Algèbre',
+    brique: 'Calcul littéral & Priorités',
+    cpa: {
+      concrete: 'Une VARIABLE est une boîte mémoire (exactement comme x en algèbre !). « Mettre x à x × 3 » puis « Ajouter 5 à x » calcule 3x + 5.',
+      pictorial: 'Suis toujours le programme ligne par ligne en notant la nouvelle valeur de la variable dans un petit tableau de suivi.',
+      abstract: 'Relier Scratch au calcul littéral permet de vérifier un résultat en un clin d’œil.'
+    },
+    neuroTip: 'Écris un mini-tableau avec une colonne par variable : tu ne perdras jamais le fil d’une boucle !',
+    quiz: [
+      { q: 'On met « nombre » à 4, puis « mettre nombre à nombre × 2 », puis « ajouter 3 à nombre ». Quelle est la valeur finale ?', options: ['11', '14', '9'], answer: 0, hint: '4 × 2 = 8, puis 8 + 3 = 11 !' }
+    ]
+  }),
+
   // ===========================================================================
   // 3ÈME (Cycle 4 — PROGRAMME OFFICIEL COMPLET BREVET + VERSION ULIS)
   // ===========================================================================
@@ -1163,5 +1442,45 @@ export const LESSONS = [
         { q: 'Un jeu à 50 € a −10 %. Quel est le nouveau prix ?', options: ['45 €', '40 €', '49 €'], answer: 0, hint: '10 % de 50 € = 5 €, donc 50 − 5 = 45 €.' }
       ]
     }
+  }),
+
+  makeLesson({
+    id: '3e-inequations-systemes',
+    grade: '3ème',
+    emoji: '⚖️',
+    title: 'Inéquations du 1er degré & étendue / quartiles (Brevet)',
+    hook: 'La seule règle piège des inéquations : diviser par un NÉGATIF retourne le signe < en > !',
+    method: '🧠 Alerte signe négatif',
+    brique: 'Équations & Algèbre',
+    cpa: {
+      concrete: 'Résoudre 3x − 5 < 10 fonctionne comme une équation : 3x < 15 → x < 5.',
+      pictorial: 'MAIS si on divise par un nombre NÉGATIF (ex: −2x < 6), on RETOURNE le sens de l’inégalité : x > −3 !',
+      abstract: 'En statistiques : Étendue = Valeur max − Valeur min (mesure la dispersion des notes).'
+    },
+    neuroTip: 'Vérifie avec un exemple simple : 2 < 4, mais si tu multiplies par −1, −2 > −4 ! Le signe se retourne bien.',
+    quiz: [
+      { q: 'Résous l’inéquation : −2x < 8', options: ['x < −4', 'x > −4', 'x > 4'], answer: 1, hint: 'On divise par −2 (négatif), donc < devient > : x > −4 !' },
+      { q: 'Quelle est l’étendue de la série : 7 ; 11 ; 14 ; 19 ?', options: ['12', '19', '12,75'], answer: 0, hint: 'Étendue = Max − Min = 19 − 7 = 12.' }
+    ]
+  }),
+
+  makeLesson({
+    id: '3e-sections-sphere-algo',
+    grade: '3ème',
+    emoji: '🌐',
+    title: 'Sections de solides, Coordonnées sur la sphère & Algorithmique Brevet',
+    hook: 'Couper un cylindre ou une pyramide, lire latitude/longitude et réussir l’exercice Scratch du Brevet.',
+    method: '🇯🇵 Vision 3D & Latitude/Longitude',
+    brique: 'Géométrie visuelle',
+    cpa: {
+      concrete: 'La section d’une sphère par un plan est toujours un CERCLE. La section d’une pyramide parallèlement à sa base est une RÉDUCTION de sa base.',
+      pictorial: 'Sur la Terre : Latitude = Nord / Sud (par rapport à l’Équateur). Longitude = Est / Ouest (par rapport au méridien de Greenwich).',
+      abstract: 'Au Brevet, l’exercice d’algorithmique demande souvent de prévoir le dessin ou la valeur finale d’une boucle avec variable.'
+    },
+    neuroTip: 'Mémo géo-maths : L-atitude = « L’échelle » (on monte au Nord ou on descend au Sud).',
+    quiz: [
+      { q: 'Quelle est la forme de la section d’une sphère coupée par un plan ?', options: ['Un carré', 'Un cercle', 'Un triangle'], answer: 1, hint: 'Si tu coupes une orange au couteau, la tranche est toujours un cercle !' },
+      { q: 'La latitude d’une ville s’exprime en degrés :', options: ['Nord ou Sud', 'Est ou Ouest'], answer: 0, hint: 'Latitude = Nord/Sud (Équateur) ; Longitude = Est/Ouest (Greenwich).' }
+    ]
   })
 ];
